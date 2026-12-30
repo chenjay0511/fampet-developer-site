@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JVPN 隱私權政策 · Fampet pets CO., LTD.</title>
+<meta name="claude:search" content="JVPN 隱私權政策：登入帳號資料、保存方式、VPN 連線紀錄與聯絡方式。">
+<meta name="description" content="JVPN 的隱私權政策。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="/index.html"><img src="/logo-white.png" alt="fampet" width="122" height="33"><span>Developer</span></a>
+      <a href="/index.html#about">About</a>
+      <a href="/index.html#apps">Apps</a>
+      <a href="/index.html#contact">Contact</a>
+      <a href="/privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+  <h1>JVPN 隱私權政策</h1>
+  <p class="updated">生效日期：2026 年 12 月 30 日</p>
+
+  <p>本政策說明 Fampet pets CO., LTD.（以下稱「我們」）提供的 JVPN App 如何處理您的資料。</p>
+
+  <h2>登入與 VPN 連線</h2>
+  <ul>
+    <li>JVPN 的帳號由管理員建立，App 內不能註冊。您必須登入管理員建立的帳號才能連線。</li>
+    <li>連線時，進入 VPN 通道的網路流量會經由我們自己的伺服器（Luna）轉送到您要使用的網站或服務。</li>
+    <li>Luna 的連線紀錄（access log）與 DNS 紀錄都已關閉。我們不會用這些紀錄保存您瀏覽的網站、DNS 查詢或瀏覽內容。</li>
+    <li>Luna 仍保留警告與錯誤紀錄。發生警告或錯誤時，紀錄內容可能包含該次連線的 IP 位址或目的地。</li>
+    <li>連線時，App 會經由 Luna 向 Apple 的網路檢查網頁（captive.apple.com）送出一個請求，確認 VPN 可以使用。</li>
+  </ul>
+
+  <h2>伺服器保存的帳號資料與保存期限</h2>
+  <ul>
+    <li><strong>帳號資料：</strong>帳號名稱、帳號建立時間、是否啟用，以及密碼的 argon2id 雜湊值。我們不保存密碼原文。這些資料沒有自動刪除機制；停用帳號只會把帳號標示為停用，不會刪除這些資料。重設密碼時，舊的密碼雜湊值會換成新的。</li>
+    <li><strong>連線識別碼（UUID）：</strong>用於讓 Luna 辨認可以連線的帳號。Luna 上也保存一份 UUID 和對應的帳號名稱。重設密碼時會更換 UUID；停用帳號時，會從 Luna 移除該帳號的資料，但已經建立的連線不會被強制中斷。帳號資料庫中的 UUID 會一直保留。</li>
+    <li><strong>登入憑證：</strong>伺服器只保存登入憑證的 SHA-256 雜湊值、所屬帳號與到期時間。登入憑證目前在 30 天後到期。登出、停用帳號或重設密碼時刪除；已到期的紀錄，會在下一次有人成功登入時刪除。</li>
+    <li><strong>登入失敗紀錄：</strong>為了防止有人猜密碼，我們保存輸入的帳號名稱、來源 IP 位址（IPv6 只保留前 64 位元）、次數、更新時間與鎖定到期時間。登入成功時，會刪除該帳號在該 IP 位址的紀錄。其他紀錄在最後更新後 15 分鐘、或鎖定 15 分鐘結束後視為過期，並在之後有人嘗試登入且進入清理流程時刪除。這類紀錄最多保存 10,000 筆，超過時會刪除較舊的紀錄。</li>
+    <li><strong>登入服務的運作紀錄：</strong>保存請求的時間、方法、路徑、結果代碼與程式錯誤，不會主動記錄來源 IP 位址。</li>
+  </ul>
+
+  <h2>保存在您手機上的資料</h2>
+  <ul>
+    <li>手機的鑰匙圈（Keychain）保存登入憑證與到期時間、帳號名稱、登入服務網址和 VPN 連線設定，只留在這支手機。</li>
+    <li>iOS 的 VPN 設定保存 VPN 連線設定。App 偏好設定保存您是否已同意資料說明。</li>
+    <li>登出時，App 會刪除鑰匙圈裡的登入資料與 iOS 的 VPN 設定，並要求伺服器刪除登入憑證。如果當下連不上伺服器，伺服器上的登入憑證會留到到期時間；已到期的紀錄依上面的方式刪除。</li>
+  </ul>
+
+  <h2>第三方</h2>
+  <p>我們不出售您的帳號資料，也不會把您的帳號資料提供給第三方。JVPN 沒有使用第三方分析、廣告或追蹤服務。</p>
+
+  <h2>聯絡我們</h2>
+  <p>如有隱私權相關問題，請寄信到 <a href="mailto:developer@fampet.com.tw">developer@fampet.com.tw</a>。</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Fampet pets CO., LTD. All rights reserved.</span>
+    <span><a href="/index.html">Home</a> · <a href="/privacy.html">Privacy Policy</a></span>
+  </div>
+</footer>
+</body>
+</html>
